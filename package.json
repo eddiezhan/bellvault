@@ -1,0 +1,17 @@
+{
+  "name": "bellvault",
+  "version": "1.0.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "BellVault: Protocol 30 ML-DSA-65 post-quantum smart treasury with guardrailed AI agent spending and muxed sub-accounts on Stellar.",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "demo:testnet": "node scripts/demo_testnet.mjs",
+    "verify:live": "node scripts/verify_live.mjs",
+    "web": "node scripts/serve_web.mjs"
+  },
+  "dependencies": {
+    "@noble/post-quantum": "^0.5.0",
+    "@stellar/stellar-sdk": "^17.4.0"
+  }
+}

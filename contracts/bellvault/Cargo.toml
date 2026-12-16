@@ -1,0 +1,16 @@
+[package]
+name = "bellvault"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "BellVault: Protocol 30 ML-DSA-65 post-quantum smart treasury with guardrailed AI agent spending and muxed sub-accounts on Stellar."
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+soroban-sdk = "30.0.0"
+
+[dev-dependencies]
+soroban-sdk = { version = "30.0.0", features = ["testutils"] }
+fips204 = "0.4.6"

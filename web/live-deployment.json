@@ -1,0 +1,127 @@
+{
+  "network": "Stellar Testnet",
+  "rpcUrl": "https://soroban-testnet.stellar.org",
+  "protocolVersion": 30,
+  "deployedAt": "2026-12-16T12:45:46.377Z",
+  "contractId": "CCBVUK5UANPG43MPMI3YMKQIMFTEYAWF4MXBSN2MX6VPFZCR3S7GONYU",
+  "contractExplorer": "https://stellar.expert/explorer/testnet/contract/CCBVUK5UANPG43MPMI3YMKQIMFTEYAWF4MXBSN2MX6VPFZCR3S7GONYU",
+  "tokenSacId": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+  "pqScheme": "NIST FIPS 204 ML-DSA-65 (CAP-87)",
+  "pqContext": "BELLVAULT-P30-V1",
+  "pqPublicKeyBytes": 1952,
+  "pqSignatureBytes": 3309,
+  "pqPublicKeyFingerprint": "cc0dfcd10cf15597",
+  "accounts": {
+    "ownerSponsor": "GBTJ2BVIRJ6QW42YC3FZKMTZQKQY6LBN3EBHMLYTWCOMOGACBYQJKSAB",
+    "agent": "GBMVQJERYYF2QDTXGWFJD3FEZWK2UCIS3CAV3DBKDKWSW65ZLTRP7ODD",
+    "allowlistedMerchant": "GBVLRKOP75GPBYHBQXLBH5I3WXLOUMFLJWB75UJWR6PNDYUPGSCJUM2R",
+    "unapprovedAddress": "GCYH5RQQZSCS7O243RMTPVXLBSEBYXP3UZ6AHFWDZEQUEVFLSGH6LI77"
+  },
+  "muxedSubaccounts": [
+    {
+      "subId": 101,
+      "label": "Research Agent Pool",
+      "muxedAddress": "WCBVUK5UANPG43MPMI3YMKQIMFTEYAWF4MXBSN2MX6VPFZCR3S7GOAAAAAAAAAAAMW6NW",
+      "balanceStroops": "160000000",
+      "depositedStroops": "250000000",
+      "spentStroops": "40000000"
+    },
+    {
+      "subId": 202,
+      "label": "Ops Settlement Pool",
+      "muxedAddress": "WCBVUK5UANPG43MPMI3YMKQIMFTEYAWF4MXBSN2MX6VPFZCR3S7GOAAAAAAAAAAAZK4Z6",
+      "balanceStroops": "100000000",
+      "depositedStroops": "100000000",
+      "spentStroops": "0"
+    }
+  ],
+  "finalState": {
+    "perTxLimitStroops": "50000000",
+    "dailyLimitStroops": "120000000",
+    "windowSpentStroops": "40000000",
+    "pqNonce": 3,
+    "frozen": true,
+    "auditCount": 6,
+    "latestLedger": 6280286
+  },
+  "transactions": [
+    {
+      "step": "1. Initialize Vault (ML-DSA-65 Root + Guardrails)",
+      "method": "init",
+      "hash": "81d2fd3e7a5d0ba1854b0becaea9f9f90cbb3bf2c910db5402cddbe8f7beb542",
+      "ledger": 6280283,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/81d2fd3e7a5d0ba1854b0becaea9f9f90cbb3bf2c910db5402cddbe8f7beb542",
+      "detail": "Bound 1952B ML-DSA-65 root key, Native XLM SAC, per-tx cap 5 XLM, daily cap 12 XLM"
+    },
+    {
+      "step": "2. Protocol 30 Muxed Deposit -> Sub-account #101 (25 XLM)",
+      "method": "deposit",
+      "hash": "277c8210868f4b35113a68cfa78ed64677572ffa562e0a319b8de7f8e3695295",
+      "ledger": 6280285,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/277c8210868f4b35113a68cfa78ed64677572ffa562e0a319b8de7f8e3695295",
+      "detail": "Deposited 25 XLM to Muxed Contract Address WCBVUK5UANPG43MPMI3YMKQIMFTEYAWF4MXBSN2MX6VPFZCR3S7GOAAAAAAAAAAAMW6NW"
+    },
+    {
+      "step": "3. Protocol 30 Muxed Deposit -> Sub-account #202 (10 XLM)",
+      "method": "deposit",
+      "hash": "793200415992418ddbd17a169cef28200e327f4b6ff9d0c75b3dd6d08e950504",
+      "ledger": 6280286,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/793200415992418ddbd17a169cef28200e327f4b6ff9d0c75b3dd6d08e950504",
+      "detail": "Deposited 10 XLM to Muxed Contract Address WCBVUK5UANPG43MPMI3YMKQIMFTEYAWF4MXBSN2MX6VPFZCR3S7GOAAAAAAAAAAAZK4Z6"
+    },
+    {
+      "step": "4. ML-DSA-65 Post-Quantum Allowlist Approval (Native CAP-87)",
+      "method": "pq_set_allowlist",
+      "hash": "28ce2cf55dba48e9d9eee0ef96b4559761648a2c458994f7e8777bfb5f9ea5ef",
+      "ledger": 6280289,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/28ce2cf55dba48e9d9eee0ef96b4559761648a2c458994f7e8777bfb5f9ea5ef",
+      "detail": "Verified 3309B FIPS 204 signature on-chain; approved merchant GBVLRKOP75GPBYHBQXLBH5I3WXLOUMFLJWB75UJWR6PNDYUPGSCJUM2R"
+    },
+    {
+      "step": "5. Compliant AI Agent Spend (4 XLM from Sub #101)",
+      "method": "agent_pay",
+      "hash": "d6cbc6673e6652dab4a6949ecf2f6789975d97d9c6144401320fce123c6c48ac",
+      "ledger": 6280291,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/d6cbc6673e6652dab4a6949ecf2f6789975d97d9c6144401320fce123c6c48ac",
+      "detail": "Agent paid 4 XLM to allowlisted merchant; within 5 XLM per-tx & 12 XLM daily limits"
+    },
+    {
+      "step": "6. ML-DSA-65 Emergency Kill-Switch Freeze",
+      "method": "pq_set_frozen",
+      "hash": "81ba91b16c75d31e8c12a2a106b01d789d9346610623fc1323dae9d4025f7add",
+      "ledger": 6280294,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/81ba91b16c75d31e8c12a2a106b01d789d9346610623fc1323dae9d4025f7add",
+      "detail": "Owner froze vault via Protocol 30 ML-DSA-65 (nonce 1 -> 2)"
+    },
+    {
+      "step": "7. ML-DSA-65 Owner Recovery Withdrawal While Frozen (5 XLM)",
+      "method": "pq_withdraw",
+      "hash": "e2059621e76c229b74a169022af2967fad5106958618f1aabaf4aa45ae3c75b0",
+      "ledger": 6280297,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/e2059621e76c229b74a169022af2967fad5106958618f1aabaf4aa45ae3c75b0",
+      "detail": "Recovered 5 XLM from sub-account #101 even while agent rail is frozen"
+    }
+  ],
+  "guardrailRejections": [
+    {
+      "case": "Exceeds per-tx limit (6 XLM > 5 XLM cap)",
+      "result": "REJECTED",
+      "rawError": "HostError: Error(Contract, #5)"
+    },
+    {
+      "case": "Unapproved merchant transfer",
+      "result": "REJECTED",
+      "rawError": "HostError: Error(Contract, #4)"
+    },
+    {
+      "case": "1-bit tampered ML-DSA-65 signature (CAP-87)",
+      "result": "REJECTED",
+      "rawError": "HostError: Error(Crypto, InvalidInput)"
+    },
+    {
+      "case": "Agent spend after ML-DSA-65 freeze",
+      "result": "REJECTED",
+      "rawError": "HostError: Error(Contract, #3)"
+    }
+  ]
+}
