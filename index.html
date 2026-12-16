@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BellVault — Protocol 30 ML-DSA-65 Post-Quantum Agent Treasury</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="container">
+        <div class="badges">
+          <span class="badge badge-accent">Stellar Protocol 30 "Bell"</span>
+          <span class="badge badge-pq">NIST FIPS 204 · ML-DSA-65 (CAP-87)</span>
+          <span class="badge badge-mux">Muxed Contract Addresses (CAP-84)</span>
+        </div>
+        <h1>BellVault</h1>
+        <p class="subtitle">
+          A quantum-safe smart treasury on Stellar Testnet: post-quantum <code>ML-DSA-65</code> root authority,
+          multi-pool <code>MuxedAddress (W...)</code> deposit routing on one contract, and hard on-chain spending
+          guardrails for autonomous AI agents.
+        </p>
+        <div class="hero-actions">
+          <a id="contract-link" class="btn btn-primary" href="#" target="_blank" rel="noreferrer">
+            Inspect Live Contract on Stellar.Expert ↗
+          </a>
+          <button id="refresh-rpc-btn" class="btn btn-ghost" type="button">
+            Live RPC Health Check
+          </button>
+          <span id="rpc-status" class="rpc-pill">Checking Testnet RPC…</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- KPI Grid -->
+      <section class="grid-4" id="kpi-grid">
+        <article class="card">
+          <div class="label">Protocol Version</div>
+          <div class="value" id="kpi-protocol">—</div>
+          <div class="hint">Verified on-chain at init</div>
+        </article>
+        <article class="card">
+          <div class="label">Post-Quantum Root</div>
+          <div class="value" id="kpi-pq">—</div>
+          <div class="hint" id="kpi-pq-fp">1952B PK · 3309B Sig</div>
+        </article>
+        <article class="card">
+          <div class="label">Agent Spending Caps</div>
+          <div class="value" id="kpi-caps">—</div>
+          <div class="hint" id="kpi-spent">24h rolling window</div>
+        </article>
+        <article class="card">
+          <div class="label">Kill-Switch & Nonce</div>
+          <div class="value" id="kpi-status">—</div>
+          <div class="hint" id="kpi-audits">On-chain audit log</div>
+        </article>
+      </section>
+
+      <!-- Dual Rail Architecture -->
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Dual-Rail Security Architecture</h2>
+          <span class="mono-dim" id="contract-id-display"></span>
+        </div>
+        <div class="grid-2">
+          <div class="rail rail-pq">
+            <h3>1. Owner Rail · Post-Quantum (ML-DSA-65)</h3>
+            <ul>
+              <li>Native Protocol 30 host call: <code>env.crypto().ml_dsa_65_verify</code></li>
+              <li>Domain separation context: <code>BELLVAULT-P30-V1</code></li>
+              <li>113-byte replay-protected envelope (<code>action || network_id || contract_hash || nonce || deadline || args_hash</code>)</li>
+              <li>Controls merchant allowlist, spending limits, emergency freeze, fund recovery, and PQ key rotation</li>
+            </ul>
+          </div>
+          <div class="rail rail-agent">
+            <h3>2. Agent Rail · Guardrailed Execution</h3>
+            <ul>
+              <li>Routine Ed25519 agent key can only spend within strict on-chain caps</li>
+              <li>Enforces 5 hard checks: <strong>unfrozen</strong>, <strong>allowlisted merchant</strong>, <strong>per-tx cap</strong>, <strong>24h rolling cap</strong>, and <strong>isolated sub-account balance</strong></li>
+              <li>Single contract accepts Protocol 30 <code>W...</code> muxed addresses for unlimited isolated budget pools</li>
+              <li>Zero-trust: every violation reverts on-chain before token transfer</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Muxed Sub-accounts -->
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Protocol 30 Muxed Sub-Accounts (One Contract, Many Deposit Pools)</h2>
+          <span class="mono-dim">CAP-0084 · W-StrKey Routing</span>
+        </div>
+        <div class="grid-2" id="subaccounts-grid"></div>
+      </section>
+
+      <!-- Interactive Guardrail & Envelope Simulator -->
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Interactive Policy &amp; Guardrail Simulator</h2>
+          <span class="mono-dim">Matches exact on-chain rules</span>
+        </div>
+        <div class="sim-grid">
+          <div class="sim-controls">
+            <label>
+              <span>Target Sub-account</span>
+              <select id="sim-sub">
+                <option value="101">#101 Research Agent Pool</option>
+                <option value="202">#202 Ops Settlement Pool</option>
+              </select>
+            </label>
+            <label>
+              <span>Merchant Status</span>
+              <select id="sim-merchant">
+                <option value="allowed">Allowlisted Merchant (Approved via ML-DSA-65)</option>
+                <option value="stranger">Unapproved External Address</option>
+              </select>
+            </label>
+            <label>
+              <span>Vault Freeze State</span>
+              <select id="sim-frozen">
+                <option value="false">Active (Unfrozen)</option>
+                <option value="true">Frozen (ML-DSA-65 Kill-Switch Active)</option>
+              </select>
+            </label>
+            <label>
+              <span>Agent Spend Amount (XLM)</span>
+              <input id="sim-amount" type="number" min="0.1" step="0.5" value="4" />
+            </label>
+          </div>
+          <div class="sim-output" id="sim-output"></div>
+        </div>
+      </section>
+
+      <!-- On-Chain Rejection Proofs -->
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Verified On-Chain Security Rejections</h2>
+          <span class="mono-dim">Simulated directly against live Testnet contract</span>
+        </div>
+        <div class="reject-list" id="reject-list"></div>
+      </section>
+
+      <!-- Live Testnet Transaction Timeline -->
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Live Stellar Testnet Transaction Proofs</h2>
+          <span class="mono-dim" id="deploy-timestamp"></span>
+        </div>
+        <div class="tx-list" id="tx-list"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <span>BellVault · Built for Stellar Hacks: Full Orbit (Dec 2026) · MIT License</span>
+        <span>Soroban SDK 30.0.0 · Stellar CLI 30.0.1 · @stellar/stellar-sdk 17.4.0</span>
+      </div>
+    </footer>
+
+    <script type="module" src="./app.mjs"></script>
+  </body>
+</html>
